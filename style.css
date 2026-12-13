@@ -24,7 +24,7 @@ body, html {
     background-size: cover;
     background-position: center;
     z-index: 1;
-    filter: brightness(0.6) contrast(1.2);
+    filter: brightness(0.7) contrast(1.1);
     transition: transform 0.1s ease-out;
     will-change: transform;
 }
@@ -77,7 +77,7 @@ body, html {
 }
 
 /* =========================================
-   КАРТОЧКА (СДВИНУТА ВЛЕВО)
+   КАРТОЧКА (СДВИНУТА ВПРАВО)
    ========================================= */
 .card-wrapper {
     position: relative;
@@ -87,19 +87,19 @@ body, html {
     align-items: center;
     height: 100vh;
     perspective: 1000px;
-    transform: translateX(-50px); /* СДВИГ ВЛЕВО НА 50px */
+    transform: translateX(200px); /* СДВИГ ВПРАВО НА 200px */
 }
 
 .card {
-    background: rgba(15, 15, 20, 0.12);
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(15, 15, 20, 0.08); 
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 20px;
-    padding: 50px 70px;
-    width: 420px;
+    padding: 30px 40px 35px; 
+    width: 360px; 
     text-align: center;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 20, 147, 0.1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 15px rgba(255, 20, 147, 0.1);
     animation: slideUp 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
     opacity: 0;
     transform: translateY(50px);
@@ -114,10 +114,35 @@ body, html {
 
 .card:hover {
     transform: scale(1.02);
-    background: rgba(15, 15, 20, 0.2);
-    border-color: rgba(255, 255, 255, 0.4);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 20, 147, 0.3);
+    background: rgba(15, 15, 20, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(255, 20, 147, 0.3);
     transition: all 0.3s ease;
+}
+
+/* =========================================
+   АВАТАРКА
+   ========================================= */
+.avatar-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.avatar {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 10px rgba(255, 20, 147, 0.3);
+    transition: all 0.3s ease;
+}
+
+.avatar:hover {
+    transform: scale(1.05);
+    border-color: #ff1493;
+    box-shadow: 0 0 20px rgba(255, 20, 147, 0.8);
 }
 
 /* =========================================
@@ -125,10 +150,10 @@ body, html {
    ========================================= */
 .nickname {
     font-family: 'Press Start 2P', cursive;
-    font-size: 26px;
+    font-size: 20px;
     color: #ffffff;
-    margin-bottom: 25px;
-    letter-spacing: 2px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
     position: relative;
     text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
     animation: runeGlow 3s infinite alternate;
@@ -136,7 +161,7 @@ body, html {
 
 @keyframes runeGlow {
     from { text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
-    to { text-shadow: 0 0 20px #ff1493, 0 0 40px #ff1493; }
+    to { text-shadow: 0 0 15px #ff1493, 0 0 30px #ff1493; }
 }
 
 .nickname:hover::before,
@@ -147,7 +172,7 @@ body, html {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(15, 15, 20, 0.12);
+    background: rgba(15, 15, 20, 0.08);
 }
 .nickname:hover::before {
     left: 2px;
@@ -173,10 +198,10 @@ body, html {
    БИО
    ========================================= */
 .bio {
-    font-size: 14px;
+    font-size: 12px;
     color: #a0a0a0;
     margin-bottom: 20px;
-    line-height: 1.6;
+    line-height: 1.5;
     text-transform: lowercase;
     min-height: 50px;
 }
@@ -191,8 +216,8 @@ body, html {
 .socials {
     display: flex;
     justify-content: center;
-    gap: 15px;
-    margin-bottom: 25px;
+    gap: 12px;
+    margin-bottom: 20px;
     flex-wrap: wrap;
 }
 
@@ -200,8 +225,8 @@ body, html {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 40px;
-    height: 40px;
+    width: 35px;
+    height: 35px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 50%;
@@ -224,10 +249,10 @@ body, html {
 .footer {
     display: flex;
     justify-content: space-between;
-    font-size: 12px;
+    font-size: 11px;
     color: #666;
     border-top: 1px solid rgba(255,255,255,0.05);
-    padding-top: 20px;
+    padding-top: 15px;
     font-weight: 700;
 }
 
@@ -303,11 +328,12 @@ body, html {
    ========================================= */
 @media (max-width: 900px) {
     .card-wrapper {
-        transform: translateX(0); /* На планшетах сдвиг убираем */
+        transform: translateX(0); /* На планшетах и телефонах возвращаем в центр */
     }
     .card {
         width: 90%;
-        padding: 30px 20px;
+        max-width: 360px;
+        padding: 25px 20px;
     }
 }
 
@@ -317,13 +343,17 @@ body, html {
     }
     .card {
         width: 90%;
-        padding: 30px 20px;
-        background: rgba(15, 15, 20, 0.4);
+        padding: 20px 15px;
+        background: rgba(15, 15, 20, 0.4); 
     }
     .nickname {
-        font-size: 20px;
+        font-size: 18px;
     }
     .socials {
-        gap: 10px;
+        gap: 8px;
+    }
+    .avatar {
+        width: 70px;
+        height: 70px;
     }
 }

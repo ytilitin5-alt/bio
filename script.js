@@ -12,7 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let isPlaying = false;
     audio.volume = 0.4;
 
-    // Клик по оверлею — включаем музыку и скрываем его
     overlay.addEventListener('click', () => {
         audio.play().then(() => {
             isPlaying = true;
@@ -26,7 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Кнопка Play/Pause в углу
     musicBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         if (isPlaying) {
